@@ -1,0 +1,62 @@
+# Production AI Engineering Playbook
+
+**Build AI systems that are reliable, testable and safe to operate.**
+
+A practical, vendor-neutral field guide for backend engineers, AI platform engineers and architects. Learn the engineering patterns behind trustworthy agents rather than another collection of prompts.
+
+## Start in five minutes
+
+Requires Python 3.10+; no cloud account, API key or model download.
+
+```bash
+git clone https://github.com/shariquefaizi94-beep/shariquefaizi94-beep.git
+cd shariquefaizi94-beep/production-ai-engineering-playbook
+python engine.py
+python -m unittest -v
+```
+
+The offline example allows a read, routes a write to review, and refuses an unknown tool. A model is intentionally replaced by an explicit proposal, so the policy boundary can be tested deterministically.
+
+## Learning path
+
+| Module | What you learn |
+|---|---|
+| [01 · Architecture](architecture.md) | Trust boundaries, retrieval, model proposals and tool execution |
+| [02 · Evaluation](evaluation.md) | Test cases, metrics, release gates and failure drills |
+| [03 · Reliability](reliability.md) | Retries, idempotency, cost limits and incident response |
+| [04 · Runnable policy lab](engine.py) | Deterministic allow/review/deny decisions |
+| [05 · Regression tests](test_engine.py) | Seven offline test cases covering normal and adverse paths |
+
+## Reference architecture
+
+```mermaid
+flowchart TD
+ U[User request] --> A[Authenticate and authorize]
+ A --> R[Scoped retrieval]
+ R --> M[Model proposal]
+ M --> P{Deterministic policy}
+ P -->|Read allowed| T[Scoped tool]
+ P -->|Write| H[Human review]
+ P -->|Denied| D[Safe refusal]
+ T --> O[Validated response]
+ H --> O
+ D --> O
+ O --> E[Audit and evaluation]
+```
+
+## Design philosophy
+
+- Treat model output as a proposal, never an authorization.
+- Prefer deterministic checks for permissions, invariants and business rules.
+- Measure outcomes with reproducible evaluation cases.
+- Keep privileged operations behind scoped, audited tool boundaries.
+
+## Scope and limitations
+
+This is an educational v0.1 reference, not a production-ready agent runtime. The lab does not implement authentication, resource-level authorization, real retrieval, approval persistence or live LLM calls. Evidence identifiers are illustrative; membership does not prove factual grounding. The approval path never executes a write.
+
+## Contribute
+
+Report a reproducible issue or propose an example with an expected result, test and explicit limitations. Avoid publishing credentials or customer data.
+
+Maintained by [Sharique Faizi](../README.md) · Backend & Applied AI Engineer.
