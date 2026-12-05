@@ -27,6 +27,8 @@ The offline example allows a read, routes a write to review, and refuses an unkn
 | [04 · Runnable policy lab](engine.py) | Deterministic allow/review/deny decisions |
 | [05 · Regression tests](test_engine.py) | Seven offline test cases covering normal and adverse paths |
 
+| [06 · Agentic AI Engineering](agentic_ai/README.md) | Tool orchestration, independent approval, resource scope and 12 regression tests |
+
 ## Reference architecture
 
 ```mermaid
@@ -53,7 +55,7 @@ flowchart TD
 
 ## Scope and limitations
 
-This is an educational v0.1 reference, not a production-ready agent runtime. The lab does not implement authentication, resource-level authorization, real retrieval, approval persistence or live LLM calls. Evidence identifiers are illustrative; membership does not prove factual grounding. The approval path never executes a write.
+This is an educational v0.2 reference, not a production-ready agent runtime. The lab does not implement authentication, resource-level authorization, real retrieval, approval persistence or live LLM calls. Evidence identifiers are illustrative; membership does not prove factual grounding. The original policy lab never executes a write; the agentic AI module demonstrates an approved write against a synthetic in-memory store.
 
 ## Contribute
 
