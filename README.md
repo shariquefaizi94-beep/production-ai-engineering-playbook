@@ -27,8 +27,18 @@ The offline example allows a read, routes a write to review, and refuses an unkn
 | [04 · Runnable policy lab](engine.py) | Deterministic allow/review/deny decisions |
 | [05 · Regression tests](test_engine.py) | Seven offline test cases covering normal and adverse paths |
 | [06 · Agentic AI Engineering](agentic_ai/README.md) | Tool orchestration, independent approval, resource scope and 12 regression tests |
-
 | [07 · Enterprise RAG](enterprise_rag/README.md) | Scoped retrieval, BM25, rank fusion, citations and 16 regression tests |
+
+| [08 · Java AI Engineering](java_ai/README.md) | Java 21 gateway, Spring AI and Kafka architecture |
+| [09 · AWS Generative AI](aws_genai/README.md) | Bedrock Converse adapter, model allowlist and guardrail configuration |
+| [10 · LLMOps and Observability](llmops/README.md) | Metrics and release gates |
+| [11 · AI System Design](system_design/README.md) | Capacity planning and three design case studies |
+
+## Verification
+
+Run all 54 Python unit tests with `python -m unittest -v`.
+With JDK 21, run `java java_ai/PolicyGateway.java` for six additional checks.
+All 60 checks passed locally for the v0.4 starter.
 
 ## Reference architecture
 
@@ -56,7 +66,7 @@ flowchart TD
 
 ## Scope and limitations
 
-This is an educational v0.3 reference, not a production-ready agent runtime. The labs simulate identity and authorization; they do not implement real authentication, durable approval persistence or live LLM calls. Enterprise RAG implements offline lexical and character n-gram retrieval, not dense semantic vector search. Evidence identifiers are illustrative; membership does not prove factual grounding. The original policy lab never executes a write; the agentic AI module demonstrates an approved write against a synthetic in-memory store.
+This is an educational v0.4 reference, not a production-ready agent runtime. The labs simulate identity and authorization; they do not implement real authentication, durable approval persistence or live LLM calls. Enterprise RAG implements offline lexical and character n-gram retrieval, not dense semantic vector search. Java AI is a standalone gateway, while Spring AI/Kafka are architecture blueprints. The Bedrock adapter is tested with a fake client; no live AWS request or deployment was performed. LLMOps metrics are offline. Evidence identifiers are illustrative; membership does not prove factual grounding. The original policy lab never executes a write; the agentic AI module demonstrates an approved write against a synthetic in-memory store.
 
 ## Contribute
 
