@@ -103,6 +103,7 @@ This is an educational v0.4 reference, not a production-ready agent runtime. The
 | 🔬 [**AgentDelta**](https://github.com/shariquefaizi94-beep/AgentDelta) | Find which configuration change broke an agent release |
 | 🩺 [**RecoveryTwin AI**](https://github.com/shariquefaizi94-beep/RecoveryTwin-AI) | Prove an AI-suggested incident fix is safe before production |
 | 🔍 [**JarProof**](https://github.com/shariquefaizi94-beep/jarproof) | Prove what legacy Java code actually does |
+| 🔁 [**MigrateProof**](https://github.com/shariquefaizi94-beep/migrateproof) | Prove an AI-assisted Java upgrade kept its behaviour |
 
 ## Contribute
 
