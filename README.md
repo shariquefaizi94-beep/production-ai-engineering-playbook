@@ -69,6 +69,22 @@ java java_ai/PolicyGateway.java   # optional, JDK 21: 6 more checks
 
 ## Reference architecture
 
+Every module applies one rule: **the model proposes, deterministic code decides.** The runnable policy lab ([module 04](engine.py)) is the smallest version of it:
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/policy-gate-dark.svg">
+    <img src="assets/diagrams/policy-gate-light.svg" alt="Policy lab workflow: an untrusted model proposal (tool, ticket and evidence) goes to the policy engine; untrusted or missing evidence is denied; read_ticket is allowed and runs the scoped read; update_ticket is held for human review because writes need approval; any other tool is denied as not allowlisted" width="680">
+  </picture>
+</p>
+
+Run it with `python engine.py`: one proposal of each kind prints `allow`, `review` and `deny`. The same shape scales up in the agentic AI, enterprise RAG, Java and AWS modules.
+
+<sub>Made with [Archify](https://github.com/tt-a1i/archify); each step links to its line in [`engine.py`](engine.py) via [`assets/diagrams/policy-gate.archify.json`](assets/diagrams/policy-gate.archify.json).</sub>
+
+<details>
+<summary>Full request flow (text version)</summary>
+
 ```mermaid
 flowchart TD
  U[User request] --> A[Authenticate and authorize]
@@ -83,6 +99,8 @@ flowchart TD
  D --> O
  O --> E[Audit and evaluation]
 ```
+
+</details>
 
 ## Design philosophy
 

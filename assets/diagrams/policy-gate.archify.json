@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Model proposes, code decides — the policy lab (module 04)",
+    "output": "playbook-policy-gate.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {"url": "https://github.com/shariquefaizi94-beep/production-ai-engineering-playbook", "provider": "github", "link_mode": "web", "revision": "b7fe2cef0f4964d89c3f88c67f1008b251113b03"},
+    "legend": {"entries": {"external": {"label": "Untrusted model output"}, "backend": {"label": "Deterministic check"}, "frontend": {"label": "Allowed: scoped read"}, "messagebus": {"label": "Held for human review"}, "security": {"label": "Denied"}}}
+  },
+  "lanes": [
+    {"id": "model", "label": "Model"},
+    {"id": "policy", "label": "Policy engine"},
+    {"id": "out", "label": "Decision"}
+  ],
+  "mainPath": ["proposal", "evidence", "isread", "iswrite", "deny_tool"],
+  "nodes": [
+    {"id": "proposal", "lane": "model", "col": 0, "type": "external", "label": "Proposal", "sublabel": "tool + ticket + evidence",
+     "sources": [{"path": "engine.py", "line": 11, "end_line": 15, "label": "Proposal"}]},
+    {"id": "evidence", "lane": "policy", "col": 1, "type": "backend", "label": "Evidence trusted?", "sublabel": "ticket and evidence present",
+     "sources": [{"path": "engine.py", "line": 23, "label": "evidence ⊆ trusted"}]},
+    {"id": "isread", "lane": "policy", "col": 2, "type": "backend", "label": "read_ticket?",
+     "sources": [{"path": "engine.py", "line": 25, "label": "read tool"}]},
+    {"id": "iswrite", "lane": "policy", "col": 3, "type": "backend", "label": "update_ticket?",
+     "sources": [{"path": "engine.py", "line": 30, "label": "write tool"}]},
+    {"id": "deny_ev", "lane": "out", "col": 1, "type": "security", "label": "DENY", "sublabel": "invalid evidence",
+     "sources": [{"path": "engine.py", "line": 24, "label": "DENY"}]},
+    {"id": "allow", "lane": "out", "col": 2, "type": "frontend", "label": "ALLOW", "sublabel": "run the scoped read",
+     "sources": [{"path": "engine.py", "line": 26, "end_line": 29, "label": "ALLOW"}]},
+    {"id": "review", "lane": "out", "col": 3, "type": "messagebus", "label": "REVIEW", "sublabel": "write needs approval",
+     "sources": [{"path": "engine.py", "line": 31, "label": "REVIEW"}]},
+    {"id": "deny_tool", "lane": "out", "col": 4, "type": "security", "label": "DENY", "sublabel": "tool not allowlisted",
+     "sources": [{"path": "engine.py", "line": 32, "label": "DENY"}]}
+  ],
+  "edges": [
+    {"id": "e1", "from": "proposal", "to": "evidence", "label": "untrusted", "variant": "emphasis"},
+    {"id": "e2", "from": "evidence", "to": "isread", "label": "yes", "variant": "emphasis"},
+    {"id": "e3", "from": "isread", "to": "iswrite", "label": "no", "variant": "emphasis"},
+    {"id": "e4", "from": "iswrite", "to": "deny_tool", "label": "no", "variant": "security"},
+    {"id": "b1", "from": "evidence", "to": "deny_ev", "label": "no", "variant": "security", "role": "error"},
+    {"id": "b2", "from": "isread", "to": "allow", "label": "yes", "role": "branch"},
+    {"id": "b3", "from": "iswrite", "to": "review", "label": "yes", "role": "branch"}
+  ],
+  "semanticChecks": {"allowedRoots": ["proposal"], "allowedTerminals": ["deny_ev", "allow", "review", "deny_tool"]}
+}
