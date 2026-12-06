@@ -8,6 +8,7 @@ A free, vendor-neutral field guide for **backend engineers, AI platform engineer
 
 [![CI](https://github.com/shariquefaizi94-beep/production-ai-engineering-playbook/actions/workflows/ci.yml/badge.svg)](https://github.com/shariquefaizi94-beep/production-ai-engineering-playbook/actions/workflows/ci.yml)
 [![Stars](https://img.shields.io/github/stars/shariquefaizi94-beep/production-ai-engineering-playbook?style=social)](https://github.com/shariquefaizi94-beep/production-ai-engineering-playbook/stargazers)
+[![Release](https://img.shields.io/github/v/release/shariquefaizi94-beep/production-ai-engineering-playbook?logo=github)](https://github.com/shariquefaizi94-beep/production-ai-engineering-playbook/releases/latest)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
 ![Checks](https://img.shields.io/badge/checks-60_offline-2EA44F)
@@ -30,6 +31,12 @@ Most AI tutorials stop at "the demo works". Production systems fail somewhere el
 This playbook teaches those solutions with code you can run on a laptop in minutes. Every lab replaces the model with an explicit, deterministic proposal, so the safety boundary itself can be tested.
 
 ## Start in five minutes
+
+Run every offline check (Python and Java) without installing anything:
+
+```bash
+docker run --rm ghcr.io/shariquefaizi94-beep/production-ai-engineering-playbook
+```
 
 Requires Python 3.10+. No cloud account, API key or model download.
 
